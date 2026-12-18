@@ -113,7 +113,14 @@ On first launch, Copilot prompts for `/login` when authentication is required. F
 
 ## 5. Generate the project with Copilot CLI
 
-The repository already contains the generated output. Presenters are recommended to showcase live the creation process of the project and then walk through the existing code in the source folder, for the sake of time and reliability. The following steps show how to generate the project from scratch.
+Start code generation live, then use the [checked-in backup code](#2-review-the-checked-in-files)
+for the walkthrough while Copilot works.
+
+> [!NOTE]
+> Model output is nondeterministic. Even with the same prompt and model, the
+> generated code may differ from the backup. Expect similar core files and roles:
+> `main.py` runs the agent, `toolbox.yaml` defines its tools, and `azure.yaml`
+> configures deployment.
 
 1. Open the repository root in Visual Studio Code.
 2. Open a PowerShell terminal.
@@ -124,8 +131,11 @@ Set-Location .\src
 copilot
 ```
 
-4. Enable autopilot through the Copilot CLI using the `/autopilot` command.
-5. Submit this prompt:
+4. Run `/model` in Copilot CLI and select **MAI Code 2 Flash** (recommended)
+   to generate the hosted agent code. The hosted agent itself uses
+   `gpt-5.4-mini` at runtime.
+5. Enable autopilot through the Copilot CLI using the `/autopilot` command.
+6. Submit this prompt:
 
 >Create a deployable Microsoft Foundry hosted agent solution for Caldova’s communication team. The agent will act as a social media campaign assistant that drafts posts promoting Caldova’s pharmaceutical products. Use a `gpt-5.4-mini` model instance. 
 >Configure the agent to use a Microsoft Foundry toolbox containing:
@@ -135,7 +145,7 @@ copilot
 >When implementation is complete, open the generated project folder in Visual Studio Code.
 
 
-Copilot uses the Microsoft Foundry Skill supplied through the Foundry Toolkit integration to apply Foundry-specific generation and deployment workflows. No manual skill package installation is required. If available, GPT-5.6-sol is recommended for running the prompt above. 
+Copilot uses the Microsoft Foundry Skill supplied through the Foundry Toolkit integration to apply Foundry-specific generation and deployment workflows. No manual skill package installation is required.
 
 ## 6. Inspect and configure the generated project
 
