@@ -31,7 +31,7 @@ Presenter, re-delivery, and train-the-trainer materials for this session.
 	custom logic, source control, automated setup, hosted deployment, and
 	application integration.
 2. Start GitHub Copilot CLI by running `copilot` in the Visual Studio Code
-	terminal, then enable autopilot.
+	terminal, select **MAI Code 2 Flash** with `/model`, then enable autopilot.
 3. Use Microsoft Foundry Skill and Foundry Toolkit to generate a hosted social
 	media campaign assistant for Caldova.
 4. Inspect the generated agent code, toolbox, deployment definition, and
@@ -58,8 +58,10 @@ seasonal, awareness, customer, and current-topic context.
 
 ### Generate the hosted agent
 
-In the Visual Studio Code terminal, run `copilot` to start GitHub Copilot CLI
-and enable autopilot. Use a prompt based on the following:
+In the Visual Studio Code terminal, run `copilot` to start GitHub Copilot CLI.
+Run `/model` and select **MAI Code 2 Flash** (recommended) to generate the
+hosted agent code, then enable autopilot. The hosted agent itself still uses
+`gpt-5.4-mini` at runtime. Use a prompt based on the following:
 
 >Create a deployable Microsoft Foundry hosted agent solution for Caldova’s >communication team. The agent will act as a social media campaign assistant that >drafts posts promoting Caldova’s pharmaceutical products. Use a `gpt-5.4-mini` >model instance. 
 >Configure the agent to use a Microsoft Foundry toolbox containing:
@@ -80,8 +82,15 @@ and enable autopilot. Use a prompt based on the following:
 >- Foundry Toolkit connects the local project to the Foundry resources and model
 >	`gpt-5.4-mini`.
 
-GitHub Copilot takes a few minutes to generate the code. So we recommend 
-you showcase live the process of generating the code and then walk through the generated code included in the /src folder of this repository. Towards the end, you can check the status of the agent creation process and show the results if complete.
+> [!NOTE]
+> Model output is nondeterministic: even with the same prompt and model, your
+> generated code may differ from the [backup code in `src/`](../src/README.md#2-review-the-checked-in-files).
+> The main files should serve similar roles: `main.py` runs the agent,
+> and `azure.yaml` configures deployment.
+
+Code generation can take a few minutes. Start it live, then walk through the
+backup code in `src/`. Check back near the end of the demo and show the live
+result if it's ready.
 
 ### Test locally with azd
 
